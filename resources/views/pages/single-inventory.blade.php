@@ -308,45 +308,8 @@
 <h4 class="sec-title">Car Loan Calculator</h4>
 <p class="box-text">Estimate your monthly auto loan payments with this calculator.</p>
 </div>
-<form action="#" method="GET" class="quote-form">
-<div class="row">
-<div class="form-group col-md-6">
-<label for="Priceofvehicles">Price of vehicles</label> <input type="text" class="form-control pill" name="name" id="Priceofvehicles" placeholder="$20000">
-</div>
-<div class="form-group col-md-6">
-<label for="Interest_Rate">Interest Rate</label> <input type="email" class="form-control pill" name="rate" id="Interest_Rate" placeholder="10%">
-</div>
-<div class="form-group col-md-6">
-<label for="Terms">Terms</label> <input type="email" class="form-control pill" name="rate" id="Terms" placeholder="10%">
-</div>
-<div class="form-group col-md-6">
-<label for="Down_payment">Down payment</label> <input type="email" class="form-control pill" name="rate" id="Down_payment" placeholder="Down payment">
-</div>
-<div class="col-12">
-<ul class="contact-form__bottom">
-<li>
-<p>Down payment amount</p>
-<p>$12,000</p>
-</li>
-<li>
-<p>Amount financed</p>
-<p>$8,000</p>
-</li>
-<li>
-<p>Down payment amount</p>
-<p>$480,00</p>
-</li>
-</ul>
-</div>
-<div class="form-btn col-12">
-<button class="th-btn w-100">Apply for loan <i class="fas fa-arrow-up-right">
-</i>
-</button>
-</div>
-</div>
-<p class="form-messages mb-0 mt-3">
-</p>
-</form>
+@include('partials.finance-calculator', ['inputClass' => 'pill', 'buttonClass' => '', 'price' => $vehicle->status !== \App\Enums\VehicleStatus::Sold && $vehicle->currency === 'KES' && (float) $vehicle->price > 0 ? $vehicle->price : null])
+@include('partials.finance-quote', ['quoteVehicle' => $vehicle])
 </div>
 </div>
 <div class="col-xxl-4 col-lg-5">

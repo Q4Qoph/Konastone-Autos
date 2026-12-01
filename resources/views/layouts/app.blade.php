@@ -431,29 +431,7 @@
         </div>
     </section>
     End of the temporarily disabled Best Reasonable Price Cars section. --}}
-    <div class="service-offer-sec-1 space">
-        <div class="container">
-            <div class="row gy-4">
-                <div class="col-lg-6">
-                    <div class="service-offer-wrapper mega-hover" data-bg-src="{{ asset('assets/img/cta/cta-img-1-1.jpg') }}">
-                        <div class="service-offer-box">
-                            <h3 class="box-title">Do You Want to Sell a Car ?</h3>
-                            <p class="box-text">Understand the customer’s needs, budget, and preferences.</p><a href="dealership-list.html" class="th-btn sm style2 bg-theme-3 text-title">Get Started<i class="fas fa-arrow-up-right"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="service-offer-wrapper mega-hover" data-bg-src="{{ asset('assets/img/cta/cta-img-1-2.jpg') }}">
-                        <div class="service-offer-box">
-                            <h3 class="box-title">Need to Sell Your Car Fast?</h3>
-                            <p class="box-text">Understand what the customer wants can afford and prefers</p><a href="dealership-list.html" class="th-btn sm style2">Get Started <i class="fas fa-arrow-up-right"></i></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <section class="space overflow-hidden" data-bg-src="{{ asset('assets/img/bg/contact-bg-1.jpg') }}">
+    <section class="space overflow-hidden home-finance-section">
         <div class="container">
             <div class="row gx-60 gy-40">
                 <div class="col-lg-7 col-xl-7">
@@ -462,45 +440,14 @@
                             <h4 class="sec-title mb-0">Car Loan Calculator</h4>
                             <p class="box-text">Estimate your monthly auto loan payments with this calculator.</p>
                         </div>
-                        <form action="https://html.themehour.net/kars/demo/mail.php" method="POST" class="quote-form ajax-contact">
-                            <div class="row">
-                                <div class="form-group col-md-6"><label for="Priceofvehicles">Price of vehicles</label> <input type="text" class="form-control" name="name" id="Priceofvehicles" placeholder="$20000"></div>
-                                <div class="form-group col-md-6"><label for="Interest_Rate">Interest Rate</label> <input type="email" class="form-control" name="rate" id="Interest_Rate" placeholder="10%"></div>
-                                <div class="form-group col-md-6"><label for="Terms">Terms</label> <input type="email" class="form-control" name="rate" id="Terms" placeholder="10%"></div>
-                                <div class="form-group col-md-6"><label for="Down_payment">Down payment</label> <input type="email" class="form-control" name="rate" id="Down_payment" placeholder="Down payment"></div>
-                                <div class="col-12">
-                                    <ul class="contact-form__bottom">
-                                        <li>
-                                            <p>Down payment amount</p>
-                                            <p>$12,000</p>
-                                        </li>
-                                        <li>
-                                            <p>Amount financed</p>
-                                            <p>$8,000</p>
-                                        </li>
-                                        <li>
-                                            <p>Down payment amount</p>
-                                            <p>$480,00</p>
-                                        </li>
-                                    </ul>
-                                </div>
-                                <div class="form-btn col-12"><button class="th-btn bg-black w-100">Apply for loan <i class="fas fa-arrow-up-right"></i></button></div>
-                            </div>
-                            <p class="form-messages mb-0 mt-3"></p>
-                        </form>
-                    </div>
-                    <div class="contact-form__latest-info bg-theme">
-                        <div class="thumb"><img src="{{ asset('assets/img/icon/client-img.png') }}" alt="images"></div>
-                        <div class="content">
-                            <h6>2345 people used Konastone Autos in the last 24 hours</h6>
-                        </div>
+                        @include('partials.finance-calculator', ['inputClass' => '', 'buttonClass' => 'bg-black'])
                     </div>
                 </div>
                 <div class="col-lg-5 col-xl-5">
                     <div class="contact-box-1-right">
                         <div class="title-area">
-                            <h2 class="sec-title text-white">Want to Calculate Your Car Payment?</h2>
-                            <p>Most dealerships offer trade-in programs where customers can bring their old vehicle, which is appraised, and the value is credited towards the purchase of new or used car.</p>
+                            <h2 class="sec-title text-white">Vehicle financing</h2>
+                            <p>Talk to us about financing for the car you’re interested in.</p>@include('partials.finance-quote')
                         </div>
                     </div>
                 </div>
@@ -516,158 +463,24 @@
                 <div class="col-xxl-7 col-xl-7">
                     <div class="title-area text-center">
                         <h2 class="sec-title">Our Customer Feedback!</h2>
-                        {{-- TODO: Replace this placeholder intro when real customer feedback is ready. <p>Many dealerships have service departments equipped with certified technicians who handle maintenance, repairs, oil changes, tire rotations, and other essential vehicle services.</p> --}}
                     </div>
                 </div>
             </div>
             <div class="row gy-4 justify-content-center">
                 <div class="testi-card-slide">
-                    <div class="swiper has-shadow th-slider" id="testiSlide1" data-slider-options='{"loop":true,"breakpoints":{"0":{"slidesPerView":1},"576":{"slidesPerView":"1"},"768":{"slidesPerView":"1"},"992":{"slidesPerView":"2"},"1200":{"slidesPerView":"3"}}}'>
+                    <div class="swiper has-shadow th-slider" id="testiSlide1" data-slider-options='{"loop":false,"watchOverflow":true,"breakpoints":{"0":{"slidesPerView":1},"992":{"slidesPerView":2},"1200":{"slidesPerView":3}}}'>
                         <div class="swiper-wrapper">
-                            <div class="swiper-slide">
-                                <div class="testi-block" dir="ltr">
-                                    {{-- TODO: Restore this card's testimonial content after verified customer feedback is available.
-                                    <div class="testi-block-top">
-                                        <div class="box-img"><img src="{{ asset('assets/img/testimonial/testi_1_1.jpg') }}" alt="Avater"></div>
-                                        <div class="content">
-                                            <div class="box-review"><i class="fa-sharp fa-solid fa-star"></i> <i class="fa-sharp fa-solid fa-star"></i> <i class="fa-sharp fa-solid fa-star"></i> <i class="fa-sharp fa-solid fa-star"></i> <i class="fa-sharp fa-solid fa-star"></i>
-                                                <div class="rating"><span>4.0 / 5.0 Reviews</span></div>
-                                            </div>
-                                            <h3 class="box-title">Good Price Care</h3>
-                                            <p class="box-text">“Many dealerships offer extended warranties, service contracts, and protection plans that cover.”</p>
-                                            <div class="content-bottom">
-                                                <div class="left">
-                                                    <h3 class="name-title">Parker Jimines</h3>
-                                                    <p class="box-desig">Customer</p>
-                                                </div>
-                                                <div class="right"><img src="{{ asset('assets/img/icon/testi-quote-icon.png') }}" alt="image"></div>
-                                            </div>
-                                        </div>
+                            @foreach ([
+                                'customer-photo-1.webp' => 'Three people standing in front of a white vehicle',
+                                'customer-photo-2.webp' => 'Three people standing behind a white van',
+                                'customer-photo-3.webp' => 'Two people posing in front of a silver Mazda',
+                            ] as $photo => $description)
+                                <div class="swiper-slide">
+                                    <div class="testi-block" dir="ltr">
+                                        <img src="{{ asset('assets/img/testimonial/'.$photo) }}" alt="{{ $description }}" width="960" height="1280" loading="lazy" class="img-fluid w-100">
                                     </div>
-                                                                    --}}
-                                    <img src="{{ asset('assets/img/coming-soon.png') }}" alt="Coming Soon" class="img-fluid">
                                 </div>
-                            </div>
-                            <div class="swiper-slide">
-                                <div class="testi-block" dir="ltr">
-                                    {{-- TODO: Restore this card's testimonial content after verified customer feedback is available.
-                                    <div class="testi-block-top">
-                                        <div class="box-img"><img src="{{ asset('assets/img/testimonial/testi_1_2.jpg') }}" alt="Avater"></div>
-                                        <div class="content">
-                                            <div class="box-review"><i class="fa-sharp fa-solid fa-star"></i> <i class="fa-sharp fa-solid fa-star"></i> <i class="fa-sharp fa-solid fa-star"></i> <i class="fa-sharp fa-solid fa-star"></i> <i class="fa-sharp fa-solid fa-star"></i>
-                                                <div class="rating"><span>4.0 / 5.0 Reviews</span></div>
-                                            </div>
-                                            <h3 class="box-title">Good Service Care</h3>
-                                            <p class="box-text">“Dealerships offer protection plans, maintenance services, and to keep vehicles running smoothly.”</p>
-                                            <div class="content-bottom">
-                                                <div class="left">
-                                                    <h3 class="name-title">Parker Jimines</h3>
-                                                    <p class="box-desig">Customer</p>
-                                                </div>
-                                                <div class="right"><img src="{{ asset('assets/img/icon/testi-quote-icon.png') }}" alt="image"></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                                                    --}}
-                                    <img src="{{ asset('assets/img/coming-soon.png') }}" alt="Coming Soon" class="img-fluid">
-                                </div>
-                            </div>
-                            <div class="swiper-slide">
-                                <div class="testi-block" dir="ltr">
-                                    {{-- TODO: Restore this card's testimonial content after verified customer feedback is available.
-                                    <div class="testi-block-top">
-                                        <div class="box-img"><img src="{{ asset('assets/img/testimonial/testi_1_3.jpg') }}" alt="Avater"></div>
-                                        <div class="content">
-                                            <div class="box-review"><i class="fa-sharp fa-solid fa-star"></i> <i class="fa-sharp fa-solid fa-star"></i> <i class="fa-sharp fa-solid fa-star"></i> <i class="fa-sharp fa-solid fa-star"></i> <i class="fa-sharp fa-solid fa-star"></i>
-                                                <div class="rating"><span>4.0 / 5.0 Reviews</span></div>
-                                            </div>
-                                            <h3 class="box-title">Trusted Value Care</h3>
-                                            <p class="box-text">“Extended service contracts, warranty options, and repair coverage available many.”</p>
-                                            <div class="content-bottom">
-                                                <div class="left">
-                                                    <h3 class="name-title">Parker Jimines</h3>
-                                                    <p class="box-desig">Customer</p>
-                                                </div>
-                                                <div class="right"><img src="{{ asset('assets/img/icon/testi-quote-icon.png') }}" alt="image"></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                                                    --}}
-                                    <img src="{{ asset('assets/img/coming-soon.png') }}" alt="Coming Soon" class="img-fluid">
-                                </div>
-                            </div>
-                            <div class="swiper-slide">
-                                <div class="testi-block" dir="ltr">
-                                    {{-- TODO: Restore this card's testimonial content after verified customer feedback is available.
-                                    <div class="testi-block-top">
-                                        <div class="box-img"><img src="{{ asset('assets/img/testimonial/testi_1_1.jpg') }}" alt="Avater"></div>
-                                        <div class="content">
-                                            <div class="box-review"><i class="fa-sharp fa-solid fa-star"></i> <i class="fa-sharp fa-solid fa-star"></i> <i class="fa-sharp fa-solid fa-star"></i> <i class="fa-sharp fa-solid fa-star"></i> <i class="fa-sharp fa-solid fa-star"></i>
-                                                <div class="rating"><span>4.0 / 5.0 Reviews</span></div>
-                                            </div>
-                                            <h3 class="box-title">Excellent Deal Care</h3>
-                                            <p class="box-text">“Customers can benefit from extended warranties contracts, protection plans at dealer..”</p>
-                                            <div class="content-bottom">
-                                                <div class="left">
-                                                    <h3 class="name-title">Parker Jimines</h3>
-                                                    <p class="box-desig">Customer</p>
-                                                </div>
-                                                <div class="right"><img src="{{ asset('assets/img/icon/testi-quote-icon.png') }}" alt="image"></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                                                    --}}
-                                    <img src="{{ asset('assets/img/coming-soon.png') }}" alt="Coming Soon" class="img-fluid">
-                                </div>
-                            </div>
-                            <div class="swiper-slide">
-                                <div class="testi-block" dir="ltr">
-                                    {{-- TODO: Restore this card's testimonial content after verified customer feedback is available.
-                                    <div class="testi-block-top">
-                                        <div class="box-img"><img src="{{ asset('assets/img/testimonial/testi_1_2.jpg') }}" alt="Avater"></div>
-                                        <div class="content">
-                                            <div class="box-review"><i class="fa-sharp fa-solid fa-star"></i> <i class="fa-sharp fa-solid fa-star"></i> <i class="fa-sharp fa-solid fa-star"></i> <i class="fa-sharp fa-solid fa-star"></i> <i class="fa-sharp fa-solid fa-star"></i>
-                                                <div class="rating"><span>4.0 / 5.0 Reviews</span></div>
-                                            </div>
-                                            <h3 class="box-title">Luxury Ride Care</h3>
-                                            <p class="box-text">“Comprehensive protection plans, scheduled maintenance warranties are available at dealer.”</p>
-                                            <div class="content-bottom">
-                                                <div class="left">
-                                                    <h3 class="name-title">Parker Jimines</h3>
-                                                    <p class="box-desig">Customer</p>
-                                                </div>
-                                                <div class="right"><img src="{{ asset('assets/img/icon/testi-quote-icon.png') }}" alt="image"></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                                                    --}}
-                                    <img src="{{ asset('assets/img/coming-soon.png') }}" alt="Coming Soon" class="img-fluid">
-                                </div>
-                            </div>
-                            <div class="swiper-slide">
-                                <div class="testi-block" dir="ltr">
-                                    {{-- TODO: Restore this card's testimonial content after verified customer feedback is available.
-                                    <div class="testi-block-top">
-                                        <div class="box-img"><img src="{{ asset('assets/img/testimonial/testi_1_3.jpg') }}" alt="Avater"></div>
-                                        <div class="content">
-                                            <div class="box-review"><i class="fa-sharp fa-solid fa-star"></i> <i class="fa-sharp fa-solid fa-star"></i> <i class="fa-sharp fa-solid fa-star"></i> <i class="fa-sharp fa-solid fa-star"></i> <i class="fa-sharp fa-solid fa-star"></i>
-                                                <div class="rating"><span>4.0 / 5.0 Reviews</span></div>
-                                            </div>
-                                            <h3 class="box-title">Smart Budget Care</h3>
-                                            <p class="box-text">“Many dealerships offer repair coverage, service and are the, and vehicle protection programs.”</p>
-                                            <div class="content-bottom">
-                                                <div class="left">
-                                                    <h3 class="name-title">Parker Jimines</h3>
-                                                    <p class="box-desig">Customer</p>
-                                                </div>
-                                                <div class="right"><img src="{{ asset('assets/img/icon/testi-quote-icon.png') }}" alt="image"></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                                                    --}}
-                                    <img src="{{ asset('assets/img/coming-soon.png') }}" alt="Coming Soon" class="img-fluid">
-                                </div>
-                            </div>
+                            @endforeach
                         </div>
                         <div class="pagination-count-wrap border-style">
                             <div class="pagination-wrap">
@@ -675,25 +488,7 @@
                             </div>
                             <div class="slider-pagination2"></div>
                         </div>
-                    </div><button data-slider-prev="#testiSlide1" class="slider-arrow slider-prev"><i class="far fa-arrow-left"></i></button> <button data-slider-next="#testiSlide1" class="slider-arrow slider-next"><i class="far fa-arrow-right"></i></button>
-                </div>
-            </div>
-        </div>
-    </section>
-    <section class="cta-2-area mega-hover" data-bg-src="{{ asset('assets/img/bg/cta-bg-1-2.jpg') }}">
-        <div class="container">
-            <div class="cta-2-bg-wrapper">
-                <div class="col-lg-5 col-md-7 col-sm-9">
-                    <div class="cta-box1-2">
-                        <div class="thumb"><img src="{{ asset('assets/img/icon/cta-1-2-shape.png') }}" alt="img">
-                            <div class="cta-content-title">
-                                <div class="title-area mb-10"><span class="box-title">BLACK</span>
-                                    <h4 class="box-title style1">FRIDAY</h4>
-                                    <h3 class="sec-title style1">70 <span class="percent">%</span> <span class="up-to">Up to<br>off</span></h3>
-                                </div>
-                            </div><a href="dealership-list.html" class="th-btn style2">Buy Now <i class="fas fa-arrow-up-right"></i></a>
-                        </div>
-                    </div>
+                    </div><button type="button" aria-label="Previous customer photo" data-slider-prev="#testiSlide1" class="slider-arrow slider-prev"><i class="far fa-arrow-left"></i></button> <button type="button" aria-label="Next customer photo" data-slider-next="#testiSlide1" class="slider-arrow slider-next"><i class="far fa-arrow-right"></i></button>
                 </div>
             </div>
         </div>
@@ -1310,6 +1105,28 @@
         </div>
     </section>
     End of the temporarily disabled Best Selling Cars section. --}}
+    <div class="service-offer-sec-1 space">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-6">
+                    <div class="service-offer-wrapper mega-hover" data-bg-src="{{ asset('assets/img/cta/cta-img-1-1.jpg') }}">
+                        <div class="service-offer-box">
+                            <h3 class="box-title">Do You Want to Sell a Car ?</h3>
+                            <p class="box-text">Understand the customer’s needs, budget, and preferences.</p><a href="dealership-list.html" class="th-btn sm style2 bg-theme-3 text-title">Get Started<i class="fas fa-arrow-up-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="service-offer-wrapper mega-hover" data-bg-src="{{ asset('assets/img/cta/cta-img-1-2.jpg') }}">
+                        <div class="service-offer-box">
+                            <h3 class="box-title">Need to Sell Your Car Fast?</h3>
+                            <p class="box-text">Understand what the customer wants can afford and prefers</p><a href="dealership-list.html" class="th-btn sm style2">Get Started <i class="fas fa-arrow-up-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
     @endif
     @include('partials.site-footer')
     <div class="scroll-top"><svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">

@@ -361,3 +361,22 @@
         line-height: 1.4;
     }
 }
+
+.home-finance-section {
+    background-color: #15191d;
+    background-image: linear-gradient(rgba(10, 14, 18, 0.4), rgba(10, 14, 18, 0.4)), url("../img/bg/finance-mazda-lineup.webp");
+    background-position: right center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+@media (max-width: 991px) {
+    .home-finance-section {
+        background-position: 74% center;
+    }
+}
+
+#testiSlide1:has(.swiper-pagination-lock) .pagination-count-wrap,
+.testi-card-slide:has(#testiSlide1 .swiper-pagination-lock) > .slider-arrow {
+    display: none;
+}
