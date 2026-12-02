@@ -36,14 +36,14 @@ class FinanceCalculatorTest extends TestCase
         $url = route('inventory.show', $vehicle);
 
         $response = $this->get($url)->assertOk()
-            ->assertSee(rawurlencode($url));
+            ->assertSee(rawurlencode(' Vehicle: '));
 
         self::assertMatchesRegularExpression('/id="finance-price"[^>]*value="1500000(?:\.00)?"/', $response->getContent());
 
         $vehicle->update(['status' => VehicleStatus::Sold]);
 
         $response = $this->get($url)->assertOk()
-            ->assertDontSee(rawurlencode($url));
+            ->assertDontSee(rawurlencode(' Vehicle: '));
 
         self::assertMatchesRegularExpression('/id="finance-price"[^>]*value=""/', $response->getContent());
     }

@@ -10,6 +10,10 @@
     <link rel="canonical" href="@yield('canonical', url()->current())">
     <meta property="og:title" content="@yield('og_title', 'Konastone Autos and Imports')">
     <meta property="og:description" content="@yield('og_description', 'Premium handcrafted doors for luxury spaces.')">
+    @hasSection('og_url')
+        <meta property="og:url" content="@yield('og_url')">
+        <meta property="og:type" content="website">
+    @endif
     <meta property="og:image" content="@yield('og_image', asset('assets/img/konastone-logo.svg'))">
     <meta name="author" content="Konastone Autos and Imports">
     <meta name="keywords" content="Konastone Autos and Imports, premium cars, car dealership">

@@ -1,10 +1,19 @@
 @extends('layouts.app')
 
-@section('title', trim($vehicle->year . ' ' . $vehicle->brand->name . ' ' . $vehicle->model) . ' | Konastone Autos and Imports')
+@php
+    $vehicleName = trim($vehicle->year.' '.$vehicle->brand->name.' '.$vehicle->model);
+    $listingUrl = route('inventory.show', $vehicle->slug);
+    $previewImage = $galleryCover ? url($galleryCover->url('detail')) : asset('assets/img/konastone-logo.png');
+    $whatsAppShareUrl = 'https://wa.me/?text='.rawurlencode($vehicleName."\n".$listingUrl);
+@endphp
+
+@section('title', $vehicleName.' | Konastone Autos and Imports')
 @section('meta_description', 'View vehicle details, specifications, and photos from Konastone Autos and Imports.')
-@section('canonical', route('inventory.show', $vehicle->slug))
-@section('og_title', trim($vehicle->year . ' ' . $vehicle->brand->name . ' ' . $vehicle->model) . ' | Konastone Autos and Imports')
+@section('canonical', $listingUrl)
+@section('og_title', $vehicleName.' | Konastone Autos and Imports')
 @section('og_description', 'View vehicle details, specifications, and photos from Konastone Autos and Imports.')
+@section('og_url', $listingUrl)
+@section('og_image', $previewImage)
 
 @section('page-sections')
 <div class="breadcumb-wrapper single-inventory">
@@ -86,12 +95,12 @@
 </li>
 </ul>
 </div>
+@if (filled($vehicle->description))
 <div class="single-inventory-content">
 <h5 class="title">Description</h5>
-@if ($vehicle->description)
 <p>{{ $vehicle->description }}</p>
-@endif
 </div>
+@endif
 </div>
 <div class="vehicle-overview-wrap">
 <h5 class="title">Vehicle Overview</h5>
@@ -263,46 +272,30 @@
 </div>
 </div>
 </div>
+@if ($vehicle->features->isNotEmpty())
 <div class="vehicle-features-wrap">
 <h5 class="title">Vehicle Features</h5>
 <div class="sing-invent-features-body">
 <div class="sing-invent-features-item">
-<h4 class="box-title">Included Features</h4>
 <div class="checklist vehicle-features">
 <ul>
-@forelse ($vehicle->features as $feature)
+@foreach ($vehicle->features as $feature)
 <li>{{ $feature->name }}</li>
-@empty
-<li>Features not listed</li>
-@endforelse
+@endforeach
 </ul>
 </div>
 </div>
 </div>
 </div>
-<div class="sing-invent-video-wrap">
-<div class="sing-invent-video">
-<img src="{{ asset('assets/img/featured/single-inventory-details-video-1.jpg') }}" alt="Image">
-<div class="video-box1">
-<a href="https://www.youtube.com/watch?v=_sI_Ps7JSEk" class="play-btn popup-video">
-<i class="fa-sharp fa-solid fa-play">
-</i>
-</a>
-</div>
-</div>
-</div>
+@endif
+@if (filled($vehicle->location))
 <div class="sing-invent-map-wrap">
 <h5 class="title">Location</h5>
 <div class="sing-invent-map">
-<div class="checklist">
-<ul>
-<li>
-<i class="fa-solid fa-location-dot">
-</i> {{ $vehicle->location ?: 'Location not listed' }}</li>
-</ul>
+<p><i class="fa-solid fa-location-dot" aria-hidden="true"></i> {{ $vehicle->location }}</p>
 </div>
 </div>
-</div>
+@endif
 <div class="contact-form style-3 sing-inventory">
 <div class="title-area mb-35">
 <h4 class="sec-title">Car Loan Calculator</h4>
@@ -315,96 +308,52 @@
 <div class="col-xxl-4 col-lg-5">
 <aside class="sidebar-area">
 <div class="widget widget-style-smoke shadow-style">
-<div class="inventory-info-wrap">
-<a href="#" class="inventory-info-item">
-<p>Save</p>
-<div class="icon">
-<i class="fa-regular fa-tag">
-</i>
-</div>
-</a>
-<a href="#" class="inventory-info-item">
-<p>Compare</p>
-<div class="icon">
-<i class="fa-solid fa-code-compare">
-</i>
-</div>
-</a>
-<a href="#" class="inventory-info-item">
-<p>Share</p>
-<div class="icon">
-<i class="fa-sharp fa-regular fa-share-nodes">
-</i>
-</div>
-</a>
-</div>
-</div>
-<div class="widget widget-style-smoke shadow-style">
-<div class="inventory-price-wrap">
-<h5 class="box-title">Our Price</h5>
-<div class="inventory-price-top">
-<h6 class="box-title">KSh {{ number_format((float) $vehicle->price, 0) }} @if ($vehicle->previous_price)<del class="box-title">KSh {{ number_format((float) $vehicle->previous_price, 0) }}</del>@endif
-</h6>
-@if ($vehicle->previous_price && $vehicle->previous_price > $vehicle->price)<p class="saving">Price reduction: KSh {{ number_format((float) ($vehicle->previous_price - $vehicle->price), 0) }}</p>@endif
-</div>
-<div class="inventory-price-bottom">
-<a href="#" class="th-btn left-icon icon-1 style-2 w-100" aria-disabled="true">
-<i class="fa-regular fa-tag">
-</i> Make An Offer Price </a>
-<a href="#" class="th-btn left-icon style3 bg-black text-white w-100" aria-disabled="true">
-<i class="fa-solid fa-steering-wheel">
-</i> Schedule Test Drive</a>
-</div>
-</div>
-</div>
-<div class="widget widget-style-smoke shadow-style">
-<div class="inventory-owner-wrap">
-<div class="inventory-owner-top">
-<div class="thumb">
-<img src="{{ asset('assets/img/deal/boniface.webp') }}" alt="Boniface">
-</div>
-<div class="content">
-<h6 class="box-title">Boniface</h6>
-<p class="saving">Vehicle enquiry service</p>
-</div>
-</div>
-<div class="inventory-owner-body">
-<div class="info-box">
-<div class="info-box_icon">
-<i class="fa-solid fa-location-dot">
-</i>
-</div>
-<div class="info-contnt">
-<p class="info-box_text">Get Direction</p>
-</div>
-</div>
-<div class="info-box">
-<div class="info-box_icon">
-<i class="fa-solid fa-phone">
-</i>
-</div>
-<div class="info-contnt">
-<p class="info-box_text">
-<a href="tel:{{ config('dealership.contact.phone_formatted') }}" class="info-box_link">{{ config('dealership.contact.phone') }}</a>
-</p>
-</div>
-</div>
-</div>
-<div class="inventory-owner-bottom">
-<a href="#" class="th-btn style-2 w-100" aria-disabled="true">Message Dealer <i class="fas fa-arrow-up-right">
-</i>
-</a> <a href="{{ config('dealership.contact.whatsapp_url') }}" class="th-btn style3 whatsapp w-100" target="_blank" rel="noopener noreferrer"><img src="{{ asset('assets/img/icon/whatsapp.svg') }}" alt="" class="whatsapp-brand-icon" aria-hidden="true"> Chat Via WhatsApp
-</a> <a href="{{ route('inventory.index') }}" class="th-btn style3 dealer w-100">View All stock at this dealer <i class="fas fa-arrow-up-right">
-</i>
-</a>
-</div>
-</div>
+    <div class="inventory-price-wrap">
+        <h5 class="box-title">Our Price</h5>
+        <div class="inventory-price-top">
+            <h6 class="box-title">
+                KSh {{ number_format((float) $vehicle->price, 0) }}
+                @if ($vehicle->previous_price > $vehicle->price)
+                    <del class="box-title">KSh {{ number_format((float) $vehicle->previous_price, 0) }}</del>
+                @endif
+            </h6>
+        </div>
+        @if ($vehicle->previous_price > $vehicle->price)
+            <p class="saving">Price reduction: KSh {{ number_format((float) ($vehicle->previous_price - $vehicle->price), 0) }}</p>
+        @endif
+    </div>
+    <div class="inventory-owner-bottom mt-3">
+        <a href="{{ config('dealership.contact.whatsapp_url') }}" class="th-btn style3 whatsapp w-100" target="_blank" rel="noopener noreferrer">
+            <img src="{{ asset('assets/img/icon/whatsapp.svg') }}" alt="" class="whatsapp-brand-icon" aria-hidden="true"> Chat on WhatsApp
+        </a>
+        <a href="tel:{{ config('dealership.contact.phone_formatted') }}" class="th-btn style3 w-100">Call dealer</a>
+    </div>
+    <div class="inventory-info-wrap mt-3 align-items-center">
+        <details class="vehicle-share" data-vehicle-share data-title="{{ $vehicleName }}">
+            <summary class="inventory-info-item">
+                <span>Share</span>
+                <span class="icon" aria-hidden="true"><i class="fa-sharp fa-regular fa-share-nodes"></i></span>
+            </summary>
+            <div class="vehicle-share__options">
+                <a href="{{ $whatsAppShareUrl }}" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a>
+                <div>
+                    <label for="vehicle-share-url">Listing link</label>
+                    <input id="vehicle-share-url" type="url" value="{{ $listingUrl }}" readonly>
+                </div>
+                <button type="button" class="th-btn sm" data-copy-link hidden>Copy link</button>
+                <span role="status"></span>
+            </div>
+        </details>
+        <script type="module" src="{{ asset('assets/js/vehicle-share.js') }}"></script>
+        <a href="{{ route('inventory.index') }}">Browse all vehicles</a>
+    </div>
 </div>
 </aside>
 </div>
 </div>
 </div>
 </section>
+@if ($relatedVehicles->isNotEmpty())
 <section class="space-bottom" id="related-sec">
 <div class="container">
 <div class="row justify-content-center">
@@ -417,600 +366,8 @@
 <div class="slider-area">
 <div class="swiper th-slider has-shadow" id="relatedSlider1" data-slider-options='{"breakpoints":{"0":{"slidesPerView":1},"576":{"slidesPerView":"1"},"768":{"slidesPerView":"2"},"992":{"slidesPerView":"3"},"1200":{"slidesPerView":"4"}}, "autoHeight": "true"}'>
 <div class="swiper-wrapper">
-@if ($relatedVehicles->isNotEmpty())
 @include('partials.related-vehicle-cards', ['relatedVehicles' => $relatedVehicles])
-@elseif (false)
-<div class="swiper-slide">
-<div class="feature-list-1">
-<div class="box-icon">
-<img src="{{ asset('assets/img/featured/featured-1-1.jpg') }}" alt="image">
-<div class="actions">
-<a href="#" class="icon-btn">
-<i class="fa-regular fa-tag">
-</i>
-</a> <a href="#" class="icon-btn">
-<i class="far fa-heart">
-</i>
-</a>
 </div>
-</div>
-<div class="car-content">
-<div class="media-body">
-<h3 class="box-title">
-<a href="{{ route('inventory.index') }}">Ford Explorer XLT</a>
-</h3>
-<p class="box-text">
-<span>Listed by:</span> BMW X3 M40i</p>
-</div>
-<ul class="car-feature">
-<li>
-<div class="icon">
-<img src="{{ asset('assets/img/icon/car-feature-icon-1-1.svg') }}" alt="icon">
-</div>120cc</li>
-<li class="divider">
-</li>
-<li>
-<div class="icon">
-<img src="{{ asset('assets/img/icon/car-feature-icon-1-2.svg') }}" alt="icon">
-</div>Manual</li>
-<li class="divider">
-</li>
-<li>
-<div class="icon">
-<img src="{{ asset('assets/img/icon/car-feature-icon-1-3.svg') }}" alt="icon">
-</div>Petrol</li>
-</ul>
-<div class="car-bottom">
-<h6 class="box-title">$17,000</h6>
-<a class="th-btn sm style3" href="{{ route('inventory.index') }}">View Details <i class="fas fa-arrow-up-right">
-</i>
-</a>
-</div>
-</div>
-</div>
-</div>
-<div class="swiper-slide">
-<div class="feature-list-1">
-<div class="box-icon">
-<img src="{{ asset('assets/img/featured/featured-1-2.jpg') }}" alt="image">
-<div class="actions">
-<a href="#" class="icon-btn">
-<i class="fa-regular fa-tag">
-</i>
-</a> <a href="#" class="icon-btn">
-<i class="far fa-heart">
-</i>
-</a>
-</div>
-</div>
-<div class="car-content">
-<div class="media-body">
-<h3 class="box-title">
-<a href="{{ route('inventory.index') }}">Toyota Corolla LE</a>
-</h3>
-<p class="box-text">
-<span>Listed by:</span> Ford Explorer XLT</p>
-</div>
-<ul class="car-feature">
-<li>
-<div class="icon">
-<img src="{{ asset('assets/img/icon/car-feature-icon-1-1.svg') }}" alt="icon">
-</div>120cc</li>
-<li class="divider">
-</li>
-<li>
-<div class="icon">
-<img src="{{ asset('assets/img/icon/car-feature-icon-1-2.svg') }}" alt="icon">
-</div>Manual</li>
-<li class="divider">
-</li>
-<li>
-<div class="icon">
-<img src="{{ asset('assets/img/icon/car-feature-icon-1-3.svg') }}" alt="icon">
-</div>Petrol</li>
-</ul>
-<div class="car-bottom">
-<h6 class="box-title">$16,000</h6>
-<a class="th-btn sm style3" href="{{ route('inventory.index') }}">View Details <i class="fas fa-arrow-up-right">
-</i>
-</a>
-</div>
-</div>
-</div>
-</div>
-<div class="swiper-slide">
-<div class="feature-list-1">
-<div class="box-icon">
-<img src="{{ asset('assets/img/featured/featured-1-3.jpg') }}" alt="image">
-<div class="actions">
-<a href="#" class="icon-btn">
-<i class="fa-regular fa-tag">
-</i>
-</a> <a href="#" class="icon-btn">
-<i class="far fa-heart">
-</i>
-</a>
-</div>
-</div>
-<div class="car-content">
-<div class="media-body">
-<h3 class="box-title">
-<a href="{{ route('inventory.index') }}">Honda Civic Sport</a>
-</h3>
-<p class="box-text">
-<span>Listed by:</span> Toyota Camry SE</p>
-</div>
-<ul class="car-feature">
-<li>
-<div class="icon">
-<img src="{{ asset('assets/img/icon/car-feature-icon-1-1.svg') }}" alt="icon">
-</div>120cc</li>
-<li class="divider">
-</li>
-<li>
-<div class="icon">
-<img src="{{ asset('assets/img/icon/car-feature-icon-1-2.svg') }}" alt="icon">
-</div>Manual</li>
-<li class="divider">
-</li>
-<li>
-<div class="icon">
-<img src="{{ asset('assets/img/icon/car-feature-icon-1-3.svg') }}" alt="icon">
-</div>Petrol</li>
-</ul>
-<div class="car-bottom">
-<h6 class="box-title">$18,000</h6>
-<a class="th-btn sm style3" href="{{ route('inventory.index') }}">View Details <i class="fas fa-arrow-up-right">
-</i>
-</a>
-</div>
-</div>
-</div>
-</div>
-<div class="swiper-slide">
-<div class="feature-list-1">
-<div class="box-icon">
-<img src="{{ asset('assets/img/featured/featured-1-4.jpg') }}" alt="image">
-<div class="actions">
-<a href="#" class="icon-btn">
-<i class="fa-regular fa-tag">
-</i>
-</a> <a href="#" class="icon-btn">
-<i class="far fa-heart">
-</i>
-</a>
-</div>
-</div>
-<div class="car-content">
-<div class="media-body">
-<h3 class="box-title">
-<a href="{{ route('inventory.index') }}">Nissan Altima SV</a>
-</h3>
-<p class="box-text">
-<span>Listed by:</span> Honda Accord LX</p>
-</div>
-<ul class="car-feature">
-<li>
-<div class="icon">
-<img src="{{ asset('assets/img/icon/car-feature-icon-1-1.svg') }}" alt="icon">
-</div>120cc</li>
-<li class="divider">
-</li>
-<li>
-<div class="icon">
-<img src="{{ asset('assets/img/icon/car-feature-icon-1-2.svg') }}" alt="icon">
-</div>Manual</li>
-<li class="divider">
-</li>
-<li>
-<div class="icon">
-<img src="{{ asset('assets/img/icon/car-feature-icon-1-3.svg') }}" alt="icon">
-</div>Petrol</li>
-</ul>
-<div class="car-bottom">
-<h6 class="box-title">$14,000</h6>
-<a class="th-btn sm style3" href="{{ route('inventory.index') }}">View Details <i class="fas fa-arrow-up-right">
-</i>
-</a>
-</div>
-</div>
-</div>
-</div>
-<div class="swiper-slide">
-<div class="feature-list-1">
-<div class="box-icon">
-<img src="{{ asset('assets/img/featured/featured-1-5.jpg') }}" alt="image">
-<div class="actions">
-<a href="#" class="icon-btn">
-<i class="fa-regular fa-tag">
-</i>
-</a> <a href="#" class="icon-btn">
-<i class="far fa-heart">
-</i>
-</a>
-</div>
-</div>
-<div class="car-content">
-<div class="media-body">
-<h3 class="box-title">
-<a href="{{ route('inventory.index') }}">Audi Q7 Premium</a>
-</h3>
-<p class="box-text">
-<span>Listed by:</span> Nissan Rogue SV</p>
-</div>
-<ul class="car-feature">
-<li>
-<div class="icon">
-<img src="{{ asset('assets/img/icon/car-feature-icon-1-1.svg') }}" alt="icon">
-</div>120cc</li>
-<li class="divider">
-</li>
-<li>
-<div class="icon">
-<img src="{{ asset('assets/img/icon/car-feature-icon-1-2.svg') }}" alt="icon">
-</div>Manual</li>
-<li class="divider">
-</li>
-<li>
-<div class="icon">
-<img src="{{ asset('assets/img/icon/car-feature-icon-1-3.svg') }}" alt="icon">
-</div>Petrol</li>
-</ul>
-<div class="car-bottom">
-<h6 class="box-title">$11,000</h6>
-<a class="th-btn sm style3" href="{{ route('inventory.index') }}">View Details <i class="fas fa-arrow-up-right">
-</i>
-</a>
-</div>
-</div>
-</div>
-</div>
-<div class="swiper-slide">
-<div class="feature-list-1">
-<div class="box-icon">
-<img src="{{ asset('assets/img/featured/featured-1-6.jpg') }}" alt="image">
-<div class="actions">
-<a href="#" class="icon-btn">
-<i class="fa-regular fa-tag">
-</i>
-</a> <a href="#" class="icon-btn">
-<i class="far fa-heart">
-</i>
-</a>
-</div>
-</div>
-<div class="car-content">
-<div class="media-body">
-<h3 class="box-title">
-<a href="{{ route('inventory.index') }}">Kia Sorento LX</a>
-</h3>
-<p class="box-text">
-<span>Listed by:</span> Audi A4 Quattro</p>
-</div>
-<ul class="car-feature">
-<li>
-<div class="icon">
-<img src="{{ asset('assets/img/icon/car-feature-icon-1-1.svg') }}" alt="icon">
-</div>120cc</li>
-<li class="divider">
-</li>
-<li>
-<div class="icon">
-<img src="{{ asset('assets/img/icon/car-feature-icon-1-2.svg') }}" alt="icon">
-</div>Manual</li>
-<li class="divider">
-</li>
-<li>
-<div class="icon">
-<img src="{{ asset('assets/img/icon/car-feature-icon-1-3.svg') }}" alt="icon">
-</div>Petrol</li>
-</ul>
-<div class="car-bottom">
-<h6 class="box-title">$19,000</h6>
-<a class="th-btn sm style3" href="{{ route('inventory.index') }}">View Details <i class="fas fa-arrow-up-right">
-</i>
-</a>
-</div>
-</div>
-</div>
-</div>
-<div class="swiper-slide">
-<div class="feature-list-1">
-<div class="box-icon">
-<img src="{{ asset('assets/img/featured/featured-1-7.jpg') }}" alt="image">
-<div class="actions">
-<a href="#" class="icon-btn">
-<i class="fa-regular fa-tag">
-</i>
-</a> <a href="#" class="icon-btn">
-<i class="far fa-heart">
-</i>
-</a>
-</div>
-</div>
-<div class="car-content">
-<div class="media-body">
-<h3 class="box-title">
-<a href="{{ route('inventory.index') }}">JTesla Model Y</a>
-</h3>
-<p class="box-text">
-<span>Listed by:</span> Hyundai Santa Fe</p>
-</div>
-<ul class="car-feature">
-<li>
-<div class="icon">
-<img src="{{ asset('assets/img/icon/car-feature-icon-1-1.svg') }}" alt="icon">
-</div>120cc</li>
-<li class="divider">
-</li>
-<li>
-<div class="icon">
-<img src="{{ asset('assets/img/icon/car-feature-icon-1-2.svg') }}" alt="icon">
-</div>Manual</li>
-<li class="divider">
-</li>
-<li>
-<div class="icon">
-<img src="{{ asset('assets/img/icon/car-feature-icon-1-3.svg') }}" alt="icon">
-</div>Petrol</li>
-</ul>
-<div class="car-bottom">
-<h6 class="box-title">$27,000</h6>
-<a class="th-btn sm style3" href="{{ route('inventory.index') }}">View Details <i class="fas fa-arrow-up-right">
-</i>
-</a>
-</div>
-</div>
-</div>
-</div>
-<div class="swiper-slide">
-<div class="feature-list-1">
-<div class="box-icon">
-<img src="{{ asset('assets/img/featured/featured-1-8.jpg') }}" alt="image">
-<div class="actions">
-<a href="#" class="icon-btn">
-<i class="fa-regular fa-tag">
-</i>
-</a> <a href="#" class="icon-btn">
-<i class="far fa-heart">
-</i>
-</a>
-</div>
-</div>
-<div class="car-content">
-<div class="media-body">
-<h3 class="box-title">
-<a href="{{ route('inventory.index') }}">Mazda CX-5 Sport</a>
-</h3>
-<p class="box-text">
-<span>Listed by:</span> Tesla Model 3</p>
-</div>
-<ul class="car-feature">
-<li>
-<div class="icon">
-<img src="{{ asset('assets/img/icon/car-feature-icon-1-1.svg') }}" alt="icon">
-</div>120cc</li>
-<li class="divider">
-</li>
-<li>
-<div class="icon">
-<img src="{{ asset('assets/img/icon/car-feature-icon-1-2.svg') }}" alt="icon">
-</div>Manual</li>
-<li class="divider">
-</li>
-<li>
-<div class="icon">
-<img src="{{ asset('assets/img/icon/car-feature-icon-1-3.svg') }}" alt="icon">
-</div>Petrol</li>
-</ul>
-<div class="car-bottom">
-<h6 class="box-title">$21,000</h6>
-<a class="th-btn sm style3" href="{{ route('inventory.index') }}">View Details <i class="fas fa-arrow-up-right">
-</i>
-</a>
-</div>
-</div>
-</div>
-</div>
-<div class="swiper-slide">
-<div class="feature-list-1">
-<div class="box-icon">
-<img src="{{ asset('assets/img/featured/featured-1-9.jpg') }}" alt="image">
-<div class="actions">
-<a href="#" class="icon-btn">
-<i class="fa-regular fa-tag">
-</i>
-</a> <a href="#" class="icon-btn">
-<i class="far fa-heart">
-</i>
-</a>
-</div>
-</div>
-<div class="car-content">
-<div class="media-body">
-<h3 class="box-title">
-<a href="{{ route('inventory.index') }}">BMW X5 MY</a>
-</h3>
-<p class="box-text">
-<span>Listed by:</span> Lexus ES 350</p>
-</div>
-<ul class="car-feature">
-<li>
-<div class="icon">
-<img src="{{ asset('assets/img/icon/car-feature-icon-1-1.svg') }}" alt="icon">
-</div>120cc</li>
-<li class="divider">
-</li>
-<li>
-<div class="icon">
-<img src="{{ asset('assets/img/icon/car-feature-icon-1-2.svg') }}" alt="icon">
-</div>Manual</li>
-<li class="divider">
-</li>
-<li>
-<div class="icon">
-<img src="{{ asset('assets/img/icon/car-feature-icon-1-3.svg') }}" alt="icon">
-</div>Petrol</li>
-</ul>
-<div class="car-bottom">
-<h6 class="box-title">$23,000</h6>
-<a class="th-btn sm style3" href="{{ route('inventory.index') }}">View Details <i class="fas fa-arrow-up-right">
-</i>
-</a>
-</div>
-</div>
-</div>
-</div>
-<div class="swiper-slide">
-<div class="feature-list-1">
-<div class="box-icon">
-<img src="{{ asset('assets/img/featured/featured-1-10.jpg') }}" alt="image">
-<div class="actions">
-<a href="#" class="icon-btn">
-<i class="fa-regular fa-tag">
-</i>
-</a> <a href="#" class="icon-btn">
-<i class="far fa-heart">
-</i>
-</a>
-</div>
-</div>
-<div class="car-content">
-<div class="media-body">
-<h3 class="box-title">
-<a href="{{ route('inventory.index') }}">Genesis G80 Sport</a>
-</h3>
-<p class="box-text">
-<span>Listed by:</span> Infiniti Q50 Red</p>
-</div>
-<ul class="car-feature">
-<li>
-<div class="icon">
-<img src="{{ asset('assets/img/icon/car-feature-icon-1-1.svg') }}" alt="icon">
-</div>120cc</li>
-<li class="divider">
-</li>
-<li>
-<div class="icon">
-<img src="{{ asset('assets/img/icon/car-feature-icon-1-2.svg') }}" alt="icon">
-</div>Manual</li>
-<li class="divider">
-</li>
-<li>
-<div class="icon">
-<img src="{{ asset('assets/img/icon/car-feature-icon-1-3.svg') }}" alt="icon">
-</div>Petrol</li>
-</ul>
-<div class="car-bottom">
-<h6 class="box-title">$25,000</h6>
-<a class="th-btn sm style3" href="{{ route('inventory.index') }}">View Details <i class="fas fa-arrow-up-right">
-</i>
-</a>
-</div>
-</div>
-</div>
-</div>
-<div class="swiper-slide">
-<div class="feature-list-1">
-<div class="box-icon">
-<img src="{{ asset('assets/img/featured/featured-1-11.jpg') }}" alt="image">
-<div class="actions">
-<a href="#" class="icon-btn">
-<i class="fa-regular fa-tag">
-</i>
-</a> <a href="#" class="icon-btn">
-<i class="far fa-heart">
-</i>
-</a>
-</div>
-</div>
-<div class="car-content">
-<div class="media-body">
-<h3 class="box-title">
-<a href="{{ route('inventory.index') }}">Ram 1500 Rebel</a>
-</h3>
-<p class="box-text">
-<span>Listed by:</span> Cadillac XT5 Sport</p>
-</div>
-<ul class="car-feature">
-<li>
-<div class="icon">
-<img src="{{ asset('assets/img/icon/car-feature-icon-1-1.svg') }}" alt="icon">
-</div>120cc</li>
-<li class="divider">
-</li>
-<li>
-<div class="icon">
-<img src="{{ asset('assets/img/icon/car-feature-icon-1-2.svg') }}" alt="icon">
-</div>Manual</li>
-<li class="divider">
-</li>
-<li>
-<div class="icon">
-<img src="{{ asset('assets/img/icon/car-feature-icon-1-3.svg') }}" alt="icon">
-</div>Petrol</li>
-</ul>
-<div class="car-bottom">
-<h6 class="box-title">$29,000</h6>
-<a class="th-btn sm style3" href="{{ route('inventory.index') }}">View Details <i class="fas fa-arrow-up-right">
-</i>
-</a>
-</div>
-</div>
-</div>
-</div>
-<div class="swiper-slide">
-<div class="feature-list-1">
-<div class="box-icon">
-<img src="{{ asset('assets/img/featured/featured-1-12.jpg') }}" alt="image">
-<div class="actions">
-<a href="#" class="icon-btn">
-<i class="fa-regular fa-tag">
-</i>
-</a> <a href="#" class="icon-btn">
-<i class="far fa-heart">
-</i>
-</a>
-</div>
-</div>
-<div class="car-content">
-<div class="media-body">
-<h3 class="box-title">
-<a href="{{ route('inventory.index') }}">GMC Yukon Denali</a>
-</h3>
-<p class="box-text">
-<span>Listed by:</span> Acura TLX Type</p>
-</div>
-<ul class="car-feature">
-<li>
-<div class="icon">
-<img src="{{ asset('assets/img/icon/car-feature-icon-1-1.svg') }}" alt="icon">
-</div>120cc</li>
-<li class="divider">
-</li>
-<li>
-<div class="icon">
-<img src="{{ asset('assets/img/icon/car-feature-icon-1-2.svg') }}" alt="icon">
-</div>Manual</li>
-<li class="divider">
-</li>
-<li>
-<div class="icon">
-<img src="{{ asset('assets/img/icon/car-feature-icon-1-3.svg') }}" alt="icon">
-</div>Petrol</li>
-</ul>
-<div class="car-bottom">
-<h6 class="box-title">$26,000</h6>
-<a class="th-btn sm style3" href="{{ route('inventory.index') }}">View Details <i class="fas fa-arrow-up-right">
-</i>
-</a>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-@endif
 <button data-slider-prev="#relatedSlider1" class="slider-arrow slider-prev">
 <i class="far fa-arrow-left">
 </i>
@@ -1021,4 +378,5 @@
 </div>
 </div>
 </section>
+@endif
 @endsection
